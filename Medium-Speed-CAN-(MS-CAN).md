@@ -1,1 +1,13 @@
-# Medium Speed CAN (MS-CAN)
+# Medium Speed CAN (MS-CAN) #
+
+### Overview ####
+
+[...]
+
+---
+
+### Ambient Lighting Color ###
+
+[...]  
+
+---
