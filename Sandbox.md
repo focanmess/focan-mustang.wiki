@@ -25,12 +25,12 @@ If the doors and/or decklid are open, the corresponding bit is set.
 Zero.  
 
 ##### Example Message(s) ######
-|ID |Byte 1|Byte 2|Byte 3|Byte 4|Byte 5|Byte 6|Byte 7|Byte 8|Description|
-|:-:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----------|
-|3B1|80    |00    |00    |00    |00    |00    |00    |00    |Driver side door open|
-|3B1|48    |00    |00    |00    |00    |00    |00    |00    |Passenger side door and trunk open|
-|3B1|C8    |00    |00    |00    |00    |00    |00    |00    |All open|
-|3B1|00    |00    |00    |00    |00    |00    |00    |00    |All closed|
+|ID |B1 |B2 |B3 |B4 |B5 |B6 |B7 |B8 |Description|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:----------|
+|3B1|80 |00 |00 |00 |00 |00 |00 |00 |Driver side door open|
+|3B1|48 |00 |00 |00 |00 |00 |00 |00 |Passenger side door and trunk open|
+|3B1|C8 |00 |00 |00 |00 |00 |00 |00 |All open|
+|3B1|00 |00 |00 |00 |00 |00 |00 |00 |All closed|
 
 ---
 
