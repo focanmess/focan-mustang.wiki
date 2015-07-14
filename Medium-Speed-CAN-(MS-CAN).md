@@ -7,7 +7,7 @@
 ---
 
 ### Ajar Status (Decklid, Door) ###
-[...]
+[...]  
 
 |Source      |Destination |
 |:----------:|:----------:|
@@ -38,6 +38,7 @@ Zero.
 ---
 
 ### Ambient Lighting Color ###
+[...]  
 
 |Source      |Destination |
 |:----------:|:----------:|
@@ -48,16 +49,48 @@ Zero.
 |3AC   |8 bytes|
 
 ##### Byte 1 ######
-[...]  
+The first byte specifies whether or not ambient lighting is enabled, the dimming level, and the color.  
+
+|Bit 7|Bit 6|Bit 5|Bit 4|Bit 3|Bit 2|Bit 1|Bit 0|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|0|Color Bit 2|Color Bit 1|Color Bit 0|0|T = MyColor|T = Low Dimming|1|
+
+If bit 2 is true (1), my color is enabled. The custom color is defined in bytes 2 and 3 and the upper 4 bits of byte 1 (bits 3 to 7) are ignored. Otherwise, the standard colors are defined in bits 6, 5, and 4 as follows:  
+
+|Color|Bit 6 (Color Bit 2)|Bit 5 (Color Bit 1)|Bit 4 (Color Bit 0)|Value|
+|:---:|:---:|:---:|:---:|:---:|
+|None (Off)|0|0|0|0|
+|Ice Blue|0|0|1|1|
+|White|0|1|0|2|
+|Green|0|1|1|3|
+|Purple|1|0|0|4|
+|Blue|1|0|1|5|
+|Orange|1|1|0|6|
+|Red|1|1|1|7|
+
+If bit 1 is true (1), the low dimming option is enabled. Otherwise, the high dimming option is enabled.  
+Bit 0 appears to always be true.
 
 ##### Byte 2 ######
-[...]  
+If bit 2 in byte 1 is true, byte 2 is used for specifying the red and green components of the custom color. Otherwise, byte 2 is 0.  
+
+|Bit 7|Bit 6|Bit 5|Bit 4|Bit 3|Bit 2|Bit 1|Bit 0|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|Red Bit 3|Red Bit 2|Red Bit 1|Red Bit 0|Green Bit 3|Green Bit 2|Green Bit 1|Green Bit 0|
+
+The 4 bits of the color component can range in value from 1 (minimum) to 5 (maximum).  
 
 ##### Byte 3 ######
-[...]  
+If bit 2 in byte 1 is true, byte 3 is used for specifying the blue component of the custom color. Otherwise, byte 3 is 0.  
+
+|Bit 7|Bit 6|Bit 5|Bit 4|Bit 3|Bit 2|Bit 1|Bit 0|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|Blue Bit 3|Blue Bit 2|Blue Bit 1|Blue Bit 0|0|0|0|0|
+
+The 4 bits of the color component can range in value from 1 (minimum) to 5 (maximum).  
 
 ##### Bytes 4-8 ######
-[...]  
+Zero.  
 
 [...]  
 
