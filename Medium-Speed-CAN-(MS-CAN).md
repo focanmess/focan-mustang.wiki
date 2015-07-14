@@ -1,8 +1,8 @@
 # Medium Speed CAN (MS-CAN) #
 
-### Overview ####
-
-[...]
+* [Ajar Status \(Decklid, Door\)](#ajar-status-decklid-door)
+* [Ambient Lighting Color](#ambient-lighting-color)
+* Ambient Lighting Status
 
 ---
 
