@@ -38,7 +38,7 @@ Zero.
 ---
 
 ### Ambient Lighting Color ###
-[...]  
+The ambient lighting color is set on demand by the BCM.  
 
 |Source      |Destination |
 |:----------:|:----------:|
@@ -92,6 +92,15 @@ The 4 bits of the color component can range in value from 1 (minimum) to 5 (maxi
 ##### Bytes 4-8 ######
 Zero.  
 
-[...]  
+##### Example Message(s) ######
+|ID |B1 |B2 |B3 |B4 |B5 |B6 |B7 |B8 |Description|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:----------|
+|3AC|01 |00 |00 |00 |00 |00 |00 |00 |Ambient lighting turned off|
+|3AC|31 |00 |00 |00 |00 |00 |00 |00 |Ambient lighting set to green (dimming high)|
+|3AC|33 |00 |00 |00 |00 |00 |00 |00 |Ambient lighting set to green (dimming low)|
+|3AC|15 |13 |50 |00 |00 |00 |00 |00 |Ambient lighting set to 1, 3, 5|
+|3AC|15 |22 |20 |00 |00 |00 |00 |00 |Ambient lighting set to 2, 2, 2|
+
+[Add message for ambient lighting status (3AD)]  
 
 ---
