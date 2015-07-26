@@ -55,7 +55,7 @@ The first byte specifies whether or not ambient lighting is enabled, the dimming
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |0|Color Bit 2|Color Bit 1|Color Bit 0|0|T = MyColor|T = Low Dimming|1|
 
-If bit 2 is true (1), my color is enabled. The custom color is defined in bytes 2 and 3 and the upper 4 bits of byte 1 (bits 3 to 7) are ignored. Otherwise, the standard colors are defined in bits 6, 5, and 4 as follows:  
+If bit 2 is true (1), MyColor is enabled. The custom color is defined in bytes 2 and 3 and the upper 4 bits of byte 1 (bits 3 to 7) are ignored. Otherwise, the standard colors are defined in bits 6, 5, and 4 as follows:  
 
 |Color|Bit 6 (Color Bit 2)|Bit 5 (Color Bit 1)|Bit 4 (Color Bit 0)|Value|
 |:---:|:---:|:---:|:---:|:---:|
