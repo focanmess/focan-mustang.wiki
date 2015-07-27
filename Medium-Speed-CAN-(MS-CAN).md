@@ -2,7 +2,9 @@
 
 * [Ajar Status \(Decklid, Door\)](#ajar-status-decklid-door)
 * [Ambient Lighting Color](#ambient-lighting-color)
-* Ambient Lighting Status
+* [Ambient Lighting Status](#ambient-lighting-status)
+* [English/metric display \(navigation\)](#english-metric-display-navigation)
+* [English/metric mode](#english-metric-mode)
 
 ---
 
@@ -11,7 +13,7 @@
 
 |Source      |Destination |
 |:----------:|:----------:|
-|SJB         |IPC        |
+|SJB         |IPC         |
 
 |CAN ID|Length |
 |:----:|:-----:|
@@ -104,3 +106,43 @@ Zero.
 [Add message for ambient lighting status (3AD)]  
 
 ---
+
+### English/Metric Display (Navigation) ###
+This message is transmitted once per second or on demand when changing the English/metric setting. Once the setting is changed, either by the ACM or the IPC, the setting is stored and transmitted in subsequent updates by the controller module (IPC?).  
+
+|Source      |Destination |
+|:----------:|:----------:|
+|ACM         |IPC         |
+
+|CAN ID|Length |
+|:----:|:-----:|
+|129   |8 bytes|
+
+##### Byte 1 ######
+Byte 1 is used to change the display units/mode. If the byte is 0x00, English units are displayed by the instrument panel cluster and the ACM. If the byte is 0x80, metric untis are display. For example, 0x00 will display the mileage in miles and the temperature in degrees Fahrenheit, while 0x00 will display the mileage in kilometers and the temperature in degrees Celsius.  
+
+##### Bytes 2-8 ######
+Zero.  
+
+##### Example Message(s) ######
+|ID |B1 |B2 |B3 |B4 |B5 |B6 |B7 |B8 |Description|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:----------|
+|129|00 |00 |00 |00 |00 |00 |00 |00 |English units enabled|
+|129|80 |00 |00 |00 |00 |00 |00 |00 |Metric units enabled|
+
+---
+
+### English/Metric Mode ###
+This message message appears to be equivalent to the English/Metric Display (Navigation) message, but rather transmitted from the IPC to the ACM and the HVAC modules to indicate the currently configured units (0x00 for English, 0x80 for metric).  
+
+|Source      |Destination |
+|:----------:|:----------:|
+|IPC         |ACM, HVAC   |
+
+|CAN ID|Length |
+|:----:|:-----:|
+|129   |8 bytes|
+
+---
+
+[...]
