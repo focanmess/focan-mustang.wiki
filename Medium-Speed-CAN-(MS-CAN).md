@@ -3,8 +3,10 @@
 * [Ajar Status \(Decklid, Door\)](#ajar-status-decklid-door)
 * [Ambient Lighting Color](#ambient-lighting-color)
 * [Ambient Lighting Status](#ambient-lighting-status)
-* [English/metric display \(navigation\)](#englishmetric-display-navigation)
-* [English/metric mode](#englishmetric-mode)
+* [Autolamp Delay, Autolock Commands](#autolamp-delay-autolock-commands)
+* [Autolamp Delay, Autolock Status](#autolamp-delay-autolock-status)
+* [English/Metric Display \(Navigation\)](#englishmetric-display-navigation)
+* [English/Metric Mode](#englishmetric-mode)
 
 ---
 
@@ -104,6 +106,49 @@ Zero.
 |3AC|15 |22 |20 |00 |00 |00 |00 |00 |Ambient lighting set to 2, 2, 2|
 
 [Add message for ambient lighting status (3AD)]  
+
+---
+
+### Autolamp Delay, Autolock Commands ###
+[...]  
+
+|Source      |Destination |
+|:----------:|:----------:|
+|IPC         |SJB         |
+
+|CAN ID|Length |
+|:----:|:-----:|
+|102   |8 bytes|
+
+##### Byte 1 ######
+Byte 1 configures the autolamp delay in seconds.  
+
+|Delay (Seconds)|Value|
+|:-------------:|:---:|
+|Off            |0x00 |
+|10             |0x0A |
+|20             |0x14 |
+|30             |0x1E |
+|60             |0x3C |
+|90             |0x5A |
+|120            |0x78 |
+|180            |0xB4 |
+  
+##### Byte 2 #####
+Byte 2 configures autolock and autounlock.
+
+|Bit 7|Bit 6|Bit 5|Bit 4|Bit 3|Bit 2|Bit 1|Bit 0|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|T = Autolock enabled|T = Autounlock enabled|0|0|0|0|0|0|
+
+##### Bytes 3-8 ######
+Zero.  
+
+##### Example Message(s) ######
+|ID |B1 |B2 |B3 |B4 |B5 |B6 |B7 |B8 |Description|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:----------|
+|102|XX |XX |00 |00 |00 |00 |00 |00 |XX|
+|102|XX |XX |00 |00 |00 |00 |00 |00 |XX|
 
 ---
 
