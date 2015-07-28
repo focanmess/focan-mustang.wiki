@@ -152,6 +152,11 @@ Zero.
 
 ---
 
+### Autolamp Delay, Autolock Status ###
+[...]  
+
+---
+
 ### English/Metric Display (Navigation) ###
 This message is transmitted once per second or on demand when changing the English/metric setting. Once the setting is changed, either by the ACM or the IPC, the setting is stored and transmitted in subsequent updates by the controller module (IPC?).  
 
