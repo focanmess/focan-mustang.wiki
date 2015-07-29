@@ -5,6 +5,7 @@
 * [Ambient Lighting Status](#ambient-lighting-status)
 * [Autolamp Delay, Autolock Commands](#autolamp-delay-autolock-commands)
 * [Autolamp Delay, Autolock Status](#autolamp-delay-autolock-status)
+* [Date and Time](#date-and-time)
 * [English/Metric Display \(Navigation\)](#englishmetric-display-navigation)
 * [English/Metric Mode](#englishmetric-mode)
 
@@ -179,6 +180,11 @@ Zero.
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:----------|
 |129|00 |00 |00 |00 |00 |00 |00 |00 |English units enabled|
 |129|80 |00 |00 |00 |00 |00 |00 |00 |Metric units enabled|
+
+---
+
+### Date and Time###
+[...]  
 
 ---
 
